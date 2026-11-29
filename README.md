@@ -37,6 +37,7 @@ script.js         menu, headline fitting, small interactions
 assets/
   app/            app icon, App Store screenshots, seamless-carousel slides
   feed/ photos/   example carousels and photos made with Colette templates
+  covers/         carousel covers made in Colette (the closing section)
   img/            stickers, cover crop, social preview image (og.jpg)
   texture-fawn.jpg  first-screen texture (fawn fur from the app)
 ```

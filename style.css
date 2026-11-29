@@ -425,19 +425,20 @@ body.menu-open { overflow: hidden; }
   white-space: nowrap;
 }
 .download__sub { font-family: var(--serif); font-weight: 500; font-size: var(--fs-sub); margin: 18px 0 30px; }
-.download__meta { margin-top: 14px; font-size: var(--fs-small); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
 
-.polaroid {
+/* covers made in Colette around the closing line: plain pictures, each in its own 4:5 or 3:4 — four on the left, three on the right */
+.cover {
   position: absolute; z-index: 1;
-  width: clamp(110px, 15vw, 236px);
-  background: #FBF7F1; padding: 9px 9px 34px;
-  box-shadow: var(--shadow);
+  width: clamp(96px, 12.5vw, 196px); height: auto;
+  box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .6);
 }
-.polaroid img { width: 100%; aspect-ratio: 1 / 1.08; object-fit: cover; }
-.polaroid--1 { left: 4%; top: 9%; transform: rotate(-8deg); }
-.polaroid--2 { right: 5%; top: 8%; transform: rotate(6deg); }
-.polaroid--3 { left: 6%; bottom: 7%; transform: rotate(5deg); }
-.polaroid--4 { right: 4%; bottom: 9%; transform: rotate(-7deg); }
+.cover--1 { left: 3%; top: 7%; transform: rotate(-6deg); }
+.cover--2 { left: 15.5%; top: 24%; transform: rotate(5deg); }
+.cover--3 { left: 4%; top: 50%; transform: rotate(3deg); }
+.cover--4 { left: 16%; bottom: 5%; transform: rotate(-4deg); }
+.cover--5 { right: 4%; top: 8%; transform: rotate(6deg); }
+.cover--6 { right: 15%; top: 38%; transform: rotate(-5deg); }
+.cover--7 { right: 3.5%; bottom: 6%; transform: rotate(4deg); }
 
 /* ---------- footer ---------- */
 .footer { background: var(--ivory); padding: clamp(40px, 5vw, 64px) var(--pad) 12px; }
@@ -489,6 +490,7 @@ body.menu-open { overflow: hidden; }
   .seamless__text { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; }
   .seamless__lede { margin-bottom: 0; }
   .download { min-height: 680px; }
+  .cover--6 { right: 7%; }  /* clears the line under the title at 700 */
 }
 @media (max-width: 699px) {
   :root {
@@ -567,12 +569,15 @@ body.menu-open { overflow: hidden; }
   .plan--free { padding-right: 0; padding-bottom: 40px; }
   .plan--pro { margin: 0 calc(var(--pad) * -1); padding-left: var(--pad); padding-right: var(--pad); }
 
-  .download { padding: 210px var(--pad) 230px; min-height: 0; }
-  .polaroid { width: 116px; padding: 6px 6px 22px; }
-  .polaroid--1 { left: 4%; top: 52px; }
-  .polaroid--2 { right: 5%; top: 60px; }
-  .polaroid--3 { left: 7%; bottom: 36px; top: auto; }
-  .polaroid--4 { right: 4%; bottom: 52px; top: auto; }
+  .download { padding: calc(100px + 30vw) var(--pad) calc(70px + 30vw); min-height: 0; }
+  .cover { width: 22vw; }
+  .cover--1 { left: 2%; top: 52px; bottom: auto; right: auto; }
+  .cover--2 { left: 26%; top: 70px; bottom: auto; right: auto; }
+  .cover--3 { left: 50%; top: 50px; bottom: auto; right: auto; }
+  .cover--4 { left: 74%; top: 68px; bottom: auto; right: auto; }
+  .cover--5 { left: 8%; bottom: 30px; top: auto; right: auto; }
+  .cover--6 { left: 37%; bottom: 46px; top: auto; right: auto; }
+  .cover--7 { left: 66%; bottom: 28px; top: auto; right: auto; }
 
   .footer__nav ul { flex-direction: column; gap: 0; }
   .footer__bottom { flex-wrap: wrap; gap: 0 16px; }
