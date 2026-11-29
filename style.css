@@ -340,7 +340,7 @@ body.menu-open { overflow: hidden; }
 .stk--heart { width: clamp(70px, 9vw, 140px); left: -2%; top: 0; transform: rotate(-12deg); }
 .stk--star { width: clamp(64px, 8vw, 124px); right: -1%; top: 18%; transform: rotate(14deg); }
 .stk--bow { width: clamp(70px, 8vw, 124px); right: -2%; bottom: 14%; transform: rotate(-8deg); }
-.stk-pin { position: absolute; z-index: 2; width: 22px; left: 44%; top: -54px; transform: rotate(18deg); pointer-events: none; }
+.stk-pin { position: absolute; z-index: 2; width: 22px; left: 30%; top: -28px; transform: rotate(18deg); pointer-events: none; }  /* the gap drawn in the shaft (rows 92–118 of 201) must fall on the dark card, not the white page: on white it read as a hole */
 
 /* ---------- (4) how it works ---------- */
 .how { background: var(--grey); color: var(--ink); padding: clamp(40px, 5vw, 72px) var(--pad) clamp(56px, 7vw, 104px); }
