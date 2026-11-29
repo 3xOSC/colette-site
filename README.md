@@ -1,0 +1,61 @@
+# Colette — website
+
+One-page website for **[Colette](https://apps.apple.com/app/id6763777428)**, an iPhone app for making Instagram carousel posts and stories.
+
+**Live:** https://3xosc.github.io/colette-site/
+
+## What's on the page
+
+| # | Section | Anchor |
+|---|---------|--------|
+| — | Hero: "Carousel posts", App Store button | `#top` |
+| — | Contents: (1)–(6), every row links to its section | `#contents` |
+| 1 | Carousels & stories: a carousel, a story, a video slideshow (Pro) | `#formats` |
+| 2 | Seamless swipe: one photo split across three slides | `#seamless` |
+| 3 | Tools: background removal, eraser, doodle, handwriting, stickers, frames, fonts, lasso (Pro) | `#tools` |
+| 4 | How it works: pick → drop → swipe → export | `#how` |
+| 5 | Free & Pro | `#pricing` |
+| 6 | Get the app | `#download` |
+| — | Footer: Instagram, Support, Privacy, Terms, App Store | — |
+
+All links go to a real destination: the App Store listing, [@colette.pages](https://www.instagram.com/colette.pages/) on Instagram, `support@colette-app.com`, the [Privacy Policy](https://colette-app.com/privacy) and [Terms](https://colette-app.com/terms), or an anchor on the page.
+
+## Stack
+
+Plain HTML, CSS and a little vanilla JavaScript. No framework, no build step, no dependencies.
+
+- Fonts: Inter Tight, Bodoni Moda and Allura from Google Fonts.
+- Responsive from 320 px up to 2560 px, with its own layout for phones, tablets and desktops. Tested in Chrome and Safari (WebKit).
+- The mobile menu is a modal dialog: the page behind it is `inert`, focus stays inside, and Esc closes it. Without JavaScript the menu button is replaced by a link to the contents.
+- Respects `prefers-reduced-motion`.
+- Includes Open Graph and Twitter card tags and the Safari Smart App Banner (`apple-itunes-app`).
+
+```
+index.html        page markup
+style.css         styles
+script.js         menu, headline fitting, small interactions
+assets/
+  app/            app icon, App Store screenshots, seamless-carousel slides
+  feed/ photos/   example carousels and photos made with Colette templates
+  img/            stickers, cover crop, social preview image (og.jpg)
+  texture-cowhide.jpg
+```
+
+## Run locally
+
+Open `index.html` in a browser. To serve it over HTTP instead:
+
+```sh
+python3 -m http.server 8000
+# → http://localhost:8000
+```
+
+## Deploy
+
+GitHub Pages serves the site from the `main` branch, root folder (`.nojekyll` turns Jekyll off). Push to `main` to publish.
+
+## Credits
+
+Images are Colette's own: photos, stickers and textures from the app's templates, plus the App Store screenshots.
+
+© 2026 Colette. All rights reserved.
