@@ -418,11 +418,10 @@ body.menu-open { overflow: hidden; }
   display: flex; flex-direction: column; align-items: center;
 }
 .download__line { display: block; white-space: nowrap; }
-.script {
-  display: block; position: relative; z-index: 1;
-  font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; color: var(--beige);
-  font-size: 1em; line-height: .92; margin-top: 0; transform: translateX(6%);  /* same size as the lines: italic and beige carry the accent */
-  white-space: nowrap;
+/* the accent word: underlined, same colour as the line (owner, 29.11) */
+.download__story {
+  font-style: italic; letter-spacing: -0.01em;
+  text-decoration: underline; text-decoration-thickness: .045em; text-underline-offset: .14em;
 }
 .download__sub { font-family: var(--serif); font-weight: 500; font-size: var(--fs-sub); margin: 18px 0 30px; }
 
