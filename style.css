@@ -300,7 +300,7 @@ body.menu-open { overflow: hidden; }
 .seamless__grid > .seam__note { grid-column: 2; width: 100%; max-width: 1048px; justify-self: end; }
 .seamless__lede { font-family: var(--grot); font-weight: 500; font-size: var(--fs-sub); line-height: 1.22; letter-spacing: -0.01em; max-width: 22ch; margin-bottom: 28px; }
 .seamless__whole img { width: 100%; aspect-ratio: 1020 / 426; object-fit: cover; }
-.seamless__slides { width: 100%; max-width: 1048px; justify-self: end; }  /* slides stay ≤ 340 px: no upscaling */
+.seamless__slides { width: 100%; max-width: 1048px; justify-self: end; }  /* slides are 720 px files (Magnific upscale ×4 of the 1020 px original, 29.11): sharp at 2x up to 360 px wide */
 .seam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .seam li { position: relative; }
 .seam img { width: 100%; aspect-ratio: 340 / 426; object-fit: cover; }
