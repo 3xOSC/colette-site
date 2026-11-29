@@ -343,16 +343,16 @@ body.menu-open { overflow: hidden; }
 .tool-list h4 { font-family: var(--grot); font-weight: 700; font-size: var(--fs-sub); line-height: 1.1; letter-spacing: -0.01em; }
 .tool-list p { font-size: var(--fs-body); line-height: 1.4; color: #333; text-wrap: balance; }
 
-.shots { position: relative; padding: 40px 4% 0; }
+/* the three screenshots share one top edge; beside the list (≥1024) that edge is the wine line of .tool-list */
+.shots { --shots-pt: 40px; position: relative; padding: var(--shots-pt) 4% 0; }
+@media (min-width: 1024px) { .shots { --shots-pt: 0px; } }
 .shots__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
 .shot { position: relative; min-width: 0; }
 .shot > img:not(.stk-pin) { width: 100%; aspect-ratio: 480 / 1038; object-fit: cover; box-shadow: var(--shadow); }
-.shot--2 { margin-top: 90px; }
-.shot--3 { margin-top: 30px; }
 .stk { position: absolute; z-index: 2; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .18)); }
-.stk--heart { width: clamp(70px, 9vw, 140px); left: -2%; top: 0; transform: rotate(-12deg); }
-.stk--star { width: clamp(64px, 8vw, 124px); right: -1%; top: 18%; transform: rotate(14deg); }
-.stk--bow { width: clamp(70px, 8vw, 124px); right: -2%; bottom: 14%; transform: rotate(-8deg); }
+/* heart and star keep their old spots on screenshots 1 and 3 (they sat 40 and 70 px lower before the row was aligned) */
+.stk--heart { width: clamp(60px, 7.6vw, 120px); left: -2%; top: calc(var(--shots-pt) - 40px); transform: rotate(-12deg); }
+.stk--star { width: clamp(64px, 8vw, 124px); right: -1%; top: calc(18% + .82 * var(--shots-pt) - 47px); transform: rotate(14deg); }
 .stk-pin { position: absolute; z-index: 2; width: 22px; left: 30%; top: -28px; transform: rotate(18deg); pointer-events: none; }  /* the gap drawn in the shaft (rows 92–118 of 201) must fall on the dark card, not the white page: on white it read as a hole */
 
 /* ---------- (4) how it works ---------- */
@@ -551,8 +551,7 @@ body.menu-open { overflow: hidden; }
     scrollbar-width: thin; scrollbar-color: var(--accent) #E6D9C8;
   }
   .shot { flex: 0 0 62%; scroll-snap-align: start; }
-  .shot--2, .shot--3 { margin-top: 0; }
-  .stk--star, .stk--bow, .stk-pin { display: none; }
+  .stk--star, .stk-pin { display: none; }
   .stk--heart { width: 54px; left: auto; right: 2px; top: -14px; }
 
   .how__intro { margin-top: 24px; }
