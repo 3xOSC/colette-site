@@ -158,7 +158,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 body.menu-open { overflow: hidden; }
 
 /* ---------- hero: CREATIVE BRIEF ---------- */
-/* the first screen keeps its cowhide and Inter Tight (owner, 29.11); colours follow the site */
+/* the first screen: fawn fur from the app's textures and Inter Tight (owner, 29.11); colours follow the site */
 .hero {
   --grot: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   font-family: var(--grot);
@@ -168,21 +168,21 @@ body.menu-open { overflow: hidden; }
   padding: 88px var(--pad);
   overflow: hidden;
   isolation: isolate;
-  background: #6b4a3a;
+  background: #502611;
 }
 .hero__bg {
   position: absolute; inset: 0; z-index: -1;
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%;
 }
-/* local lightening behind the headline; the texture stays visible */
+/* soft darkening behind the headline: ivory letters on the dark fawn fur; the texture stays visible */
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse 72% 40% at 50% 50%, rgba(255, 247, 240, .42), rgba(255, 247, 240, .2) 55%, rgba(255, 247, 240, 0) 82%);
+  background: radial-gradient(ellipse 72% 40% at 50% 50%, rgba(30, 8, 6, .38), rgba(30, 8, 6, .18) 55%, rgba(30, 8, 6, 0) 82%);
 }
 .hero__title {
   min-width: 0;
   font-family: var(--grot); font-weight: 900; text-transform: uppercase;
-  color: var(--accent); line-height: .8;
+  color: var(--ivory); line-height: .8;   /* wine on the fawn fur was ~1:1 (owner chose ivory, 29.11) */
 }
 .fit {
   display: block; width: max-content; white-space: nowrap;
@@ -193,7 +193,7 @@ body.menu-open { overflow: hidden; }
 .fit--2 { margin-left: 22%; margin-top: .02em; }
 .hero__title .fit {
   paint-order: stroke fill;
-  -webkit-text-stroke: .02em rgba(255, 255, 255, .8);
+  -webkit-text-stroke: .012em rgba(103, 32, 30, .9);
   animation: rise .9s cubic-bezier(.2, .7, .2, 1) both;
 }
 .hero__title .fit--2 { animation-delay: .12s; }
