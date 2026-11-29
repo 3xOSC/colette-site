@@ -211,6 +211,7 @@ body.menu-open { overflow: hidden; }
   font-weight: 800; font-size: var(--fs-small); line-height: 1.15; letter-spacing: .02em; text-transform: uppercase;
   color: var(--accent); background: var(--ivory); padding: 6px 8px;
 }
+.tag__nocase { text-transform: none; }  /* "iOS" keeps its lowercase i inside the uppercase tag */
 .tag--tl { top: 18px; left: var(--pad); }
 .tag--tr { top: 18px; right: var(--pad); text-align: right; }
 .tag--bl { bottom: 18px; left: var(--pad); }
