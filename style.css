@@ -214,6 +214,7 @@ body.menu-open { overflow: hidden; }
 .tag__nocase { text-transform: none; }  /* "iOS" keeps its lowercase i inside the uppercase tag */
 .tag--tl { top: 18px; left: var(--pad); }
 .tag--tr { top: 18px; right: var(--pad); text-align: right; }
+.hero__foot { display: contents; }  /* no box on wide screens: the tag and the button keep their own corners; on phones it stacks them */
 .tag--bl { bottom: 18px; left: var(--pad); }
 .hero__cta { position: absolute; z-index: 2; bottom: 18px; right: var(--pad); }
 
@@ -506,8 +507,10 @@ body.menu-open { overflow: hidden; }
   .hero { min-height: min(calc(100svh - var(--head)), 580px); padding: 80px var(--pad) 140px; }
   .fit--2 { margin-left: 0; }
   .tag { max-width: none; }
-  .tag--bl { bottom: 76px; right: var(--pad); }
-  .hero__cta { left: var(--pad); right: auto; }
+  /* phones: Instagram above the tag, on the right (owner, 30.11) */
+  .hero__foot { display: flex; flex-direction: column-reverse; gap: 14px; position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: 18px; }
+  .hero__foot .tag--bl, .hero__foot .hero__cta { position: static; }
+  .hero__cta { align-self: flex-end; }
 
   .contents .bar { flex-direction: column; align-items: flex-start; gap: 10px; }
   .bar__right { text-align: left; }
