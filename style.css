@@ -348,13 +348,17 @@ body.menu-open { overflow: hidden; }
 /* the three screenshots share one top edge; beside the list (≥1024) that edge is the wine line of .tool-list */
 .shots { --shots-pt: 40px; position: relative; padding: var(--shots-pt) 4% 0; }
 @media (min-width: 1024px) { .shots { --shots-pt: 0px; } }
-.shots__row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px); }
+.shots__row { --gap: clamp(12px, 2vw, 28px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .shot { position: relative; min-width: 0; }
-.shot > img:not(.stk-pin) { width: 100%; aspect-ratio: 480 / 1038; object-fit: cover; box-shadow: var(--shadow); }
+.shot > img:not(.stk-pin, .stk) { width: 100%; aspect-ratio: 480 / 1038; object-fit: cover; box-shadow: var(--shadow); }
 .stk { position: absolute; z-index: 2; pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0, 0, 0, .18)); }
-/* heart and star keep their old spots on screenshots 1 and 3 (they sat 40 and 70 px lower before the row was aligned) */
-.stk--heart { width: clamp(60px, 7.6vw, 120px); left: -2%; top: calc(var(--shots-pt) - 40px); transform: rotate(-12deg); }
-.stk--star { width: clamp(64px, 8vw, 124px); right: -1%; top: calc(18% + .82 * var(--shots-pt) - 47px); transform: rotate(14deg); }
+/* the heart lives in screenshot 1 and the star in screenshot 3 (so on phones they ride the scrolling strip), but here they keep
+   the spots they had against the whole .shots: its width C = (3 shots + 2 gaps) / .92, the heart sat at left −2% of C,
+   i.e. 6% of C left of shot 1 = 19.565% of a shot + .130435 gap; the star at right −1% of C, i.e. 5% of C past shot 3 =
+   16.304% + .108696 gap; vertically shot tops sit at --shots-pt, so the heart is 40px above its shot and the star's
+   18% of .shots + .82 pt − 47px becomes 18% of its shot − 47px */
+.stk--heart { width: clamp(60px, 7.6vw, 120px); left: calc(-19.565% - .130435 * var(--gap)); top: -40px; transform: rotate(-12deg); }
+.stk--star { width: clamp(64px, 8vw, 124px); right: calc(-16.304% - .108696 * var(--gap)); top: calc(18% - 47px); transform: rotate(14deg); }
 .stk-pin { position: absolute; z-index: 2; width: 22px; left: 30%; top: -28px; transform: rotate(18deg); pointer-events: none; }  /* the gap drawn in the shaft (rows 92–118 of 201) must fall on the dark card, not the white page: on white it read as a hole */
 
 /* ---------- (4) how it works ---------- */
@@ -548,15 +552,21 @@ body.menu-open { overflow: hidden; }
   .names__list li::after { content: none !important; }
 
   .tool-list li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .shots { padding: 32px 0 0; }
+  /* phones: the stickers keep the 1440 web proportions to their screenshot (owner, 01.12), in cqw of the shot:
+     heart 44.3 wide at (−21.1, −16.3), star 46.7 wide at (70.7, 21.5); the pin keeps its px. A scroller clips what sticks
+     out, so the strip runs to the screen edges and its padding holds the overhangs: the heart's painted box (0.246 of a
+     shot to the left, 0.204 above) and the star's (0.224 to the right) end one page margin from the screen edge.
+     cqw in .shots__row and .shot = % of .shots; a shot is 62 of them, so 0.246 shot = 15.3cqw, 0.204 = 12.7, 0.224 = 13.9 */
+  .shots { padding: 0; container-type: inline-size; }
   .shots__row {
-    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-    margin-right: calc(var(--pad) * -1); padding-right: var(--pad); padding-bottom: 12px;
+    --pl: calc(var(--pad) + 15.3cqw);
+    display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pl);
+    margin: 0 calc(var(--pad) * -1); padding: calc(12.7cqw + 8px) calc(var(--pad) + 13.9cqw) 12px var(--pl);
     scrollbar-width: thin; scrollbar-color: var(--accent) #E6D9C8;
   }
-  .shot { flex: 0 0 62%; scroll-snap-align: start; }
-  .stk--star, .stk-pin { display: none; }
-  .stk--heart { width: 54px; left: auto; right: 2px; top: -14px; }
+  .shot { flex: 0 0 62cqw; scroll-snap-align: start; container-type: inline-size; }
+  .stk--heart { width: 44.3cqw; left: -21.1cqw; top: -16.3cqw; }
+  .stk--star { width: 46.7cqw; left: 70.7cqw; right: auto; top: 21.5cqw; }
 
   .how__intro { margin-top: 24px; }
   .steps { grid-template-columns: minmax(0, 1fr); }
