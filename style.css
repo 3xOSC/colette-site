@@ -386,29 +386,7 @@ body.menu-open { overflow: hidden; }
 .feed__row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .feed__row img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: var(--shadow); }
 
-/* ---------- (5) free & pro ---------- */
-.pricing { background: var(--ivory); padding: clamp(40px, 5vw, 72px) var(--pad) clamp(56px, 7vw, 112px); }
-.pricing__head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin: clamp(28px, 4vw, 56px) 0 clamp(32px, 4vw, 56px); }
-.pricing__title { font-family: var(--grot); font-weight: 500; font-size: var(--fs-title); line-height: 1; letter-spacing: -0.035em; word-spacing: .1em; }
-.pricing__lede { max-width: 30ch; font-size: var(--fs-body); color: #222; }
-.plans { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 2px solid var(--accent); }
-.plan { padding: clamp(20px, 2.4vw, 36px) clamp(20px, 2.6vw, 40px) clamp(28px, 3vw, 44px); display: flex; flex-direction: column; align-items: flex-start; }
-.plan--free { padding-left: 0; }
-.plan--pro { background: var(--accent); color: var(--ivory); }
-.plan__name {
-  font-weight: 800; text-transform: uppercase; color: var(--accent);
-  font-size: var(--fs-giant); line-height: .78; letter-spacing: -0.025em;
-  margin: 0 0 clamp(20px, 2.4vw, 36px) -0.04em;
-}
-.plan--pro .plan__name { color: var(--ivory); }
-.plan__list { align-self: stretch; border-top: 2px solid var(--accent); margin-bottom: 26px; }
-.plan--pro .plan__list { border-color: var(--ivory); }
-.plan__list li { padding: 12px 0; border-bottom: 1px solid rgba(103, 32, 30, .35); font-size: var(--fs-body); font-weight: 500; }
-.plan--pro .plan__list li { border-color: rgba(244, 234, 221, .4); }
-.plan__note { font-size: var(--fs-body); margin-top: auto; }
-.plan .btn { margin-top: auto; }
-
-/* ---------- (6) get the app: Elevating Ideas screen ---------- */
+/* ---------- (5) get the app: Elevating Ideas screen ---------- */
 .download {
   position: relative; overflow: hidden;
   background: var(--accent) radial-gradient(ellipse 75% 70% at 50% 50%, var(--accent) 35%, var(--accent-deep)); color: var(--ivory);
@@ -589,13 +567,6 @@ body.menu-open { overflow: hidden; }
   .step__word { margin-bottom: 10px; }
   .feed__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
 
-  .pricing__head { flex-direction: column; align-items: flex-start; }
-  /* Free and Pro as two cards, so they read as plans (owner, 01.12) */
-  .plans { grid-template-columns: minmax(0, 1fr); gap: 16px; border-top: 0; }
-  .plan, .plan--free { padding: 22px 20px 24px; box-shadow: var(--shadow); }
-  .plan--free { background: #FBF6EF; border: 2px solid var(--accent); }
-  .plan--pro { border: 2px solid var(--accent); }
-  .plan__list { margin-bottom: 22px; }
 
   .download { padding: calc(100px + 30vw) var(--pad) calc(70px + 30vw); min-height: calc(100svh - var(--head)); }  /* the whole screen (owner, 01.12) */
   .cover { width: 22vw; }
