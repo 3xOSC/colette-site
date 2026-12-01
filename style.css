@@ -465,6 +465,15 @@ body.menu-open { overflow: hidden; }
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; border-top: 2px solid var(--accent); font-weight: 700; font-size: var(--fs-small); text-transform: uppercase; color: var(--accent); }
 
 /* ---------- responsive ---------- */
+/* photos lift a little under the pointer (owner, 01.12): 6px up, 3% larger. translate/scale are separate properties,
+   so the covers keep their rotate; a screenshot lifts with its caption and stickers. Not on the seamless slides:
+   lifting one would break the photo running across them */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shot, .edit__fig, .feed__row figure, .seamless__whole, .cover { transition: translate .22s ease, scale .22s ease; }
+  .shot:hover, .edit__fig:hover, .feed__row figure:hover, .seamless__whole:hover, .cover:hover { translate: 0 -6px; scale: 1.03; }
+  .cover:hover { z-index: 3; }
+}
+
 @media (max-width: 1100px) {
   .nav ul { gap: 18px; }
 }
@@ -508,7 +517,7 @@ body.menu-open { overflow: hidden; }
   .site-header { gap: 8px; }
   .header-cta, .menu-toggle, .nav-fallback { padding: 0 12px; }
 
-  .hero { min-height: min(calc(100svh - var(--head)), 580px); padding: 80px var(--pad) 140px; }
+  .hero { min-height: calc(100svh - var(--head)); padding: 80px var(--pad) 140px; }  /* the whole screen under the header (owner, 01.12; was capped at 580) */
   .fit--2 { margin-left: 0; }
   .tag { max-width: none; }
   /* phones: Instagram above the tag, on the right (owner, 30.11) */
@@ -518,21 +527,25 @@ body.menu-open { overflow: hidden; }
 
   .contents .bar { flex-direction: column; align-items: flex-start; gap: 10px; }
   .bar__right { text-align: left; }
-  .toc a { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 8px; }
+  .toc a { flex-direction: column; align-items: flex-start; gap: 4px; padding-top: 8px; font-size: clamp(22px, 6.7vw, 30px); }  /* 26 px at 390, was 40 (owner, 01.12: hard to read) */
   .toc__cap { text-align: left; padding: 6px 0 9px; }
   .toc__cap br { display: none; }
 
-  .edits { grid-template-columns: minmax(0, 1fr); padding: 0 var(--pad); }
-  .edits { grid-template-rows: none; }
-  .edit {
-    grid-row: auto; grid-template-rows: auto 1fr; grid-template-columns: minmax(0, 40%) minmax(0, 1fr); column-gap: 18px;
-    justify-items: start; align-items: start; text-align: left; padding: 28px 0;
+  /* carousel / story / video: a strip that swipes sideways instead of three rows down (owner, 01.12) */
+  .edits {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: var(--pad);
+    padding: 8px var(--pad) 12px;
+    scrollbar-width: thin; scrollbar-color: var(--accent) #E6D9C8;
   }
+  .edit {
+    flex: 0 0 78%; display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+    scroll-snap-align: start; padding: 20px 18px 24px;
+  }
+  .edit:first-child { padding-left: 0; }
+  .edit + .edit { border-left: 1px solid rgba(17, 17, 17, .4); }
   .edit__title { align-self: start; }
-  .edit + .edit { border-left: 0; border-top: 1px solid rgba(17, 17, 17, .4); }
-  .edit__fig { grid-column: 1; grid-row: 1 / span 2; width: 100%; margin: 0; }
-  .edit__title { grid-column: 2; margin-top: 4px; }
-  .edit__copy { grid-column: 2; margin-top: 12px; }
+  .edit__fig { width: 62%; margin: 16px 0 14px; }
+  .edit__copy { margin-top: 0; }
 
   .seamless__title .accent { margin-left: 0; }
   .seam__hint { display: block; }
@@ -547,7 +560,7 @@ body.menu-open { overflow: hidden; }
 
   .names { padding-top: 64px; padding-bottom: 48px; gap: 36px; }
   /* 6.2vw keeps "REMOVE THE BACKGROUND" inside the 24px page margins at 320–699 (7.4vw ran edge to edge at 390) */
-  .names__list { line-height: 1.08; }
+  .names__list { font-size: clamp(22px, 6.7vw, 30px); line-height: 1.14; }  /* 26 px at 390, was 40 (owner, 01.12: unreadable) */
   .names__list li { display: block; white-space: normal; text-wrap: balance; }
   .names__list li::after { content: none !important; }
 
@@ -577,11 +590,14 @@ body.menu-open { overflow: hidden; }
   .feed__row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 14px; }
 
   .pricing__head { flex-direction: column; align-items: flex-start; }
-  .plans { grid-template-columns: minmax(0, 1fr); }
-  .plan--free { padding-right: 0; padding-bottom: 40px; }
-  .plan--pro { margin: 0 calc(var(--pad) * -1); padding-left: var(--pad); padding-right: var(--pad); }
+  /* Free and Pro as two cards, so they read as plans (owner, 01.12) */
+  .plans { grid-template-columns: minmax(0, 1fr); gap: 16px; border-top: 0; }
+  .plan, .plan--free { padding: 22px 20px 24px; box-shadow: var(--shadow); }
+  .plan--free { background: #FBF6EF; border: 2px solid var(--accent); }
+  .plan--pro { border: 2px solid var(--accent); }
+  .plan__list { margin-bottom: 22px; }
 
-  .download { padding: calc(100px + 30vw) var(--pad) calc(70px + 30vw); min-height: 0; }
+  .download { padding: calc(100px + 30vw) var(--pad) calc(70px + 30vw); min-height: calc(100svh - var(--head)); }  /* the whole screen (owner, 01.12) */
   .cover { width: 22vw; }
   .cover--1 { left: 2%; top: 52px; bottom: auto; right: auto; }
   .cover--2 { left: 26%; top: 70px; bottom: auto; right: auto; }
