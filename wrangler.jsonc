@@ -1,0 +1,11 @@
+{
+  // colette-app.com: the site itself is static assets from this folder; /privacy, /terms, /press and
+  // /support come from the colette-legal Worker through the LEGAL binding (worker.js).
+  // GitHub Pages keeps serving the same folder at 3xosc.github.io/colette-site as a mirror.
+  "name": "colette-site",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": { "directory": "./" },
+  "services": [{ "binding": "LEGAL", "service": "colette-legal" }]
+}

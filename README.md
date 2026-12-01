@@ -2,7 +2,7 @@
 
 One-page website for **[Colette](https://apps.apple.com/app/id6763777428)**, an iPhone app for making Instagram carousel posts and stories.
 
-**Live:** https://3xosc.github.io/colette-site/
+**Live:** https://colette-app.com/ (mirror: https://3xosc.github.io/colette-site/)
 
 ## What's on the page
 
@@ -53,7 +53,9 @@ python3 -m http.server 8000
 
 ## Deploy
 
-GitHub Pages serves the site from the `main` branch, root folder (`.nojekyll` turns Jekyll off). Push to `main` to publish.
+**colette-app.com** is the `colette-site` Cloudflare Worker (`wrangler.jsonc`): this folder as static assets, minus `.assetsignore`. Paths the site doesn't have — `/privacy`, `/terms`, `/press…`, `/support` — go to the `colette-legal` Worker through a service binding (`worker.js`); `/support` is its root page. Publish with `npx wrangler deploy` from this folder.
+
+GitHub Pages also serves the `main` branch, root folder (`.nojekyll` turns Jekyll off), as a mirror; `canonical` points to colette-app.com.
 
 ## Credits
 

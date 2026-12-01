@@ -1,0 +1,11 @@
+**/.git
+**/.DS_Store
+_work
+.wrangler
+node_modules
+.gitignore
+.nojekyll
+.assetsignore
+README.md
+wrangler.jsonc
+worker.js
