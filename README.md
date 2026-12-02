@@ -30,7 +30,7 @@ Plain HTML, CSS and a little vanilla JavaScript. No framework, no build step, no
 - Respects `prefers-reduced-motion`.
 - Includes Open Graph and Twitter card tags and the Safari Smart App Banner (`apple-itunes-app`).
 - Every App Store link carries an App Analytics campaign (`pt=128536756&ct=site-…`), so installs from the site show up in App Store Connect → App Analytics → Sources → Campaigns. New link → new `ct`.
-- Cloudflare Web Analytics beacon (cookieless) at the end of `<body>`.
+- Analytics: Cloudflare Web Analytics, injected by the zone (automatic setup, "excluding EU visitors"). Do not add the JS snippet by hand: the zone's token is refused for manual sends (404, CORS error in the console).
 
 ```
 index.html        page markup (+ JSON-LD: Organization, WebSite, MobileApplication)
