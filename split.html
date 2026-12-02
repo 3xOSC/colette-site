@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js');</script>
+<title>Free Instagram Carousel Splitter — Seamless Slides | Colette</title>
+<meta name="description" content="Split one wide photo into seamless Instagram carousel slides: 2 to 10 slides, 4:5, 3:4 or square, full 1080 px. Free, no watermark, and nothing is uploaded — it runs in your browser.">
+<meta name="theme-color" content="#F4EADD">
+<meta name="apple-itunes-app" content="app-id=6763777428, affiliate-data=pt=128536756&amp;ct=split-banner">
+<link rel="canonical" href="https://colette-app.com/split">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="assets/app/icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Colette">
+<meta property="og:url" content="https://colette-app.com/split">
+<meta property="og:title" content="Free Instagram carousel splitter">
+<meta property="og:description" content="Cut one wide photo into slides that swipe as a single picture. Free, no watermark, nothing uploaded.">
+<meta property="og:image" content="https://colette-app.com/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Colette — carousel posts, an iPhone app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://colette-app.com/assets/img/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Instagram Carousel Splitter",
+  "url": "https://colette-app.com/split",
+  "description": "Split one wide photo into seamless Instagram carousel slides: 2 to 10 slides, 4:5, 3:4 or square, 1080 px wide. Runs in the browser; the photo is not uploaded.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "publisher": { "@type": "Organization", "@id": "https://colette-app.com/#org", "name": "Colette", "url": "https://colette-app.com/" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="split.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <a class="brand" href="./" aria-label="Colette — home">Colette</a>
+  <nav class="nav" aria-label="Primary">
+    <ul>
+      <li><a href="./#formats">Carousels &amp; stories</a></li>
+      <li><a href="./#seamless">Seamless swipe</a></li>
+      <li><a href="./#tools">Tools</a></li>
+      <li><a href="split" aria-current="page">Splitter</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn--solid header-cta" href="https://apps.apple.com/app/apple-store/id6763777428?pt=128536756&amp;ct=split-header&amp;mt=8"><span class="header-cta__long">Download on the&#160;</span>App Store</a>
+</header>
+
+<main id="main">
+
+  <section class="split-intro" aria-labelledby="split-title">
+    <div class="bar">
+      <p class="label">Free tool</p>
+      <p class="label bar__right">No watermark · Nothing uploaded</p>
+    </div>
+    <h1 class="split__title" id="split-title">Instagram carousel splitter</h1>
+    <p class="split__lede">Cut one wide photo into slides that swipe as a single picture. Choose how many slides and which format, move the photo into place, save.</p>
+  </section>
+
+  <section class="splitter" id="splitter" aria-label="Carousel splitter">
+    <div class="drop" id="split-drop">
+      <input class="sr-only" type="file" id="split-file" accept="image/*">
+      <label class="btn btn--solid" for="split-file">Choose a photo</label>
+      <p class="drop__hint">or drop it here. On iPhone, pick any photo from your library.</p>
+    </div>
+
+    <div class="splitter__fields">
+      <fieldset class="field">
+        <legend class="label">Slides</legend>
+        <div class="seg seg--n">
+          <label><input type="radio" name="n" value="2"><span>2</span></label>
+          <label><input type="radio" name="n" value="3" checked><span>3</span></label>
+          <label><input type="radio" name="n" value="4"><span>4</span></label>
+          <label><input type="radio" name="n" value="5"><span>5</span></label>
+          <label><input type="radio" name="n" value="6"><span>6</span></label>
+          <label><input type="radio" name="n" value="7"><span>7</span></label>
+          <label><input type="radio" name="n" value="8"><span>8</span></label>
+          <label><input type="radio" name="n" value="9"><span>9</span></label>
+          <label><input type="radio" name="n" value="10"><span>10</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="field">
+        <legend class="label">Format</legend>
+        <div class="seg seg--fmt">
+          <label><input type="radio" name="ratio" value="4x5" checked><span>4:5<em>1080 × 1350</em></span></label>
+          <label><input type="radio" name="ratio" value="3x4"><span>3:4<em>1080 × 1440</em></span></label>
+          <label><input type="radio" name="ratio" value="1x1"><span>1:1<em>1080 × 1080</em></span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label class="label" for="split-zoom">Zoom</label>
+        <input class="field__range" type="range" id="split-zoom" min="1" max="4" step="0.01" value="1">
+      </div>
+    </div>
+
+    <div class="splitter__stage">
+      <p class="label stage__tag" id="split-src">Example photo</p>
+      <div class="stage">
+        <canvas id="split-preview" width="1200" height="500" tabindex="0" role="img" aria-label="Preview: the photo cut into 3 slides" data-demo="assets/app/seam-whole.jpg"></canvas>
+        <ol class="stage__nums" id="split-nums" aria-hidden="true"></ol>
+      </div>
+      <p class="stage__hint">Drag the photo to move it. The dashed lines are where the slides are cut.</p>
+      <p class="stage__note stage__note--warn" id="split-warn" hidden></p>
+      <p class="stage__note stage__note--error" id="split-error" role="alert" hidden></p>
+      <noscript><p class="stage__note">The splitter needs JavaScript turned on.</p></noscript>
+    </div>
+
+    <div class="result">
+      <div class="bar">
+        <h2 class="label" id="split-status" aria-live="polite">3 slides · 1080 × 1350</h2>
+      </div>
+      <ol class="slides" id="split-slides"></ol>
+      <div class="result__actions">
+        <button class="btn btn--solid" id="split-save" type="button" hidden>Save to Photos</button>
+        <button class="btn btn--line" id="split-zip" type="button" disabled>Download all (.zip)</button>
+      </div>
+      <p class="result__note">Post the slides in order, all in the same format: Instagram crops every slide of a carousel to the shape of the first one.</p>
+    </div>
+  </section>
+
+  <section class="split-how" aria-labelledby="split-how-title">
+    <div class="bar"><h2 class="label" id="split-how-title">How to make a seamless carousel</h2></div>
+    <ol class="howto">
+      <li><h3>Choose</h3><p>Pick a wide photo: a landscape, a group shot, a panorama. The wider it is, the more slides it can fill.</p></li>
+      <li><h3>Split</h3><p>Set the number of slides and the format, then drag the photo until the cuts fall where you want them.</p></li>
+      <li><h3>Post</h3><p>Save the slides and add them to one Instagram post in order. A swipe moves across the photo without a break.</p></li>
+    </ol>
+  </section>
+
+  <section class="split-sizes" aria-labelledby="split-sizes-title">
+    <div class="bar"><h2 class="label" id="split-sizes-title">Instagram carousel sizes</h2></div>
+    <ul class="sizes">
+      <li><h3>4:5 · 1080 × 1350</h3><p>Portrait. Takes the most room in the feed and is the usual choice for a seamless carousel.</p></li>
+      <li><h3>3:4 · 1080 × 1440</h3><p>Taller still, and the same shape as the tiles on your profile grid, so the first slide isn’t cropped there.</p></li>
+      <li><h3>1:1 · 1080 × 1080</h3><p>Square. The classic format; the panorama gets the least height.</p></li>
+    </ul>
+    <p class="sizes__note">Instagram shows photos at 1080 px wide, so every slide here is saved at exactly 1080 px. Three 4:5 slides side by side make a picture 2.4 times wider than it is tall; the splitter crops your photo to that shape, and you choose which part stays.</p>
+  </section>
+
+  <section class="split-faq" aria-labelledby="split-faq-title">
+    <div class="bar"><h2 class="label" id="split-faq-title">Questions</h2></div>
+    <details>
+      <summary>Is my photo uploaded anywhere?</summary>
+      <p>No. The splitter runs in your browser: the photo is cut on your device and never sent to a server.</p>
+    </details>
+    <details>
+      <summary>Why do all slides have to be the same size?</summary>
+      <p>Instagram crops every photo in a carousel to the shape of the first one. If the slides differ, their edges stop lining up and the seam shows.</p>
+    </details>
+    <details>
+      <summary>Why do my slides look soft?</summary>
+      <p>Each slide is 1080 px wide, so three slides need a photo at least 3240 px wide to stay sharp. Use fewer slides or less zoom when the splitter warns you.</p>
+    </details>
+    <details>
+      <summary>How many slides can a carousel have?</summary>
+      <p>Instagram takes up to 20 photos in one post. A seamless panorama reads best across two to five; the splitter goes up to ten.</p>
+    </details>
+    <details>
+      <summary>Can text or stickers cross from one slide to the next?</summary>
+      <p>Not in a splitter: it only cuts the photo. In Colette for iPhone the whole carousel is one canvas, so photos, text, stickers and handwriting can run across the seams.</p>
+    </details>
+  </section>
+
+  <section class="split-app" aria-labelledby="split-app-title">
+    <p class="label">Colette for iPhone</p>
+    <h2 class="split-app__title" id="split-app-title">One canvas across every slide</h2>
+    <p class="split-app__sub">When a split isn’t enough: place photos across the seams, add text, stickers, frames and your own handwriting, then export the whole carousel with one tap. Free, no watermark.</p>
+    <ul class="split-app__seam">
+      <li><img src="assets/app/seam-1.jpg" width="720" height="902" loading="lazy" alt="Slide one of a seamless carousel made in Colette: rocks above turquoise water and the bow of a boat"></li>
+      <li><img src="assets/app/seam-2.jpg" width="720" height="902" loading="lazy" alt="Slide two: the boat with three friends, continuing from slide one"></li>
+      <li><img src="assets/app/seam-3.jpg" width="720" height="902" loading="lazy" alt="Slide three: the stern of the boat, then open turquoise water"></li>
+    </ul>
+    <a class="btn btn--outline" href="https://apps.apple.com/app/apple-store/id6763777428?pt=128536756&amp;ct=split-cta&amp;mt=8">Download on the App Store</a>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__top">
+    <p class="footer__line">Made for storytellers, creators, bloggers, brands — and anyone who’d rather share life a little more beautifully.</p>
+    <nav class="footer__nav" aria-label="Footer">
+      <ul>
+        <li><a href="./">Colette app</a></li>
+        <li><a href="https://www.instagram.com/colette.pages/" target="_blank" rel="noopener">Instagram @colette.pages</a></li>
+        <li><a href="mailto:support@colette-app.com">Support</a></li>
+        <li><a href="https://colette-app.com/privacy" target="_blank" rel="noopener">Privacy</a></li>
+        <li><a href="https://colette-app.com/terms" target="_blank" rel="noopener">Terms</a></li>
+        <li><a href="https://apps.apple.com/app/apple-store/id6763777428?pt=128536756&amp;ct=split-footer&amp;mt=8">App Store</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="footer__giant" aria-hidden="true"><span class="fit fit--footer">Colette</span></p>
+  <div class="footer__bottom">
+    <p>© 2026 Colette</p>
+    <a href="#top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="split.js"></script>
+</body>
+</html>

@@ -16,7 +16,11 @@ One-page website for **[Colette](https://apps.apple.com/app/id6763777428)**, an 
 | 4 | How it works: pick → drop → swipe → export | `#how` |
 | 5 | Free & Pro | `#pricing` |
 | 6 | Get the app | `#download` |
-| — | Footer: Instagram, Support, Privacy, Terms, App Store | — |
+| — | Footer: Instagram, Carousel splitter, Support, Privacy, Terms, App Store | — |
+
+### `/split` — Instagram carousel splitter (`split.html`, `split.css`, `split.js`)
+
+A free tool page for search traffic ("instagram carousel splitter", "split photo for instagram"). Cuts one photo into 2–10 slides, 4:5 / 3:4 / 1:1, 1080 px wide, entirely in the browser: nothing is uploaded. Starts with the Seamless photo as an example; drag to move, a zoom slider, slides one by one, a stored (uncompressed) zip without a library, and "Save to Photos" through the share sheet on touch devices. Below: how-to, sizes, questions, and the app (App Store campaign `split-cta`). Served at `/split` by Workers static assets (`split.html` → `/split`); paths are relative so the GitHub Pages mirror works too. Canvas export is blocked on `file://` — test over HTTP.
 
 All links go to a real destination: the App Store listing, [@colette.pages](https://www.instagram.com/colette.pages/) on Instagram, `support@colette-app.com`, the [Privacy Policy](https://colette-app.com/privacy) and [Terms](https://colette-app.com/terms), or an anchor on the page.
 
@@ -36,6 +40,7 @@ Plain HTML, CSS and a little vanilla JavaScript. No framework, no build step, no
 index.html        page markup (+ JSON-LD: Organization, WebSite, MobileApplication)
 style.css         styles
 script.js         menu, headline fitting, small interactions
+split.html/.css/.js  the carousel splitter at /split
 robots.txt        allows everything, points to the sitemap
 sitemap.xml       every public URL on colette-app.com, including the colette-legal pages
 favicon.ico       48 px, from the app icon (Google wants a multiple of 48)

@@ -1,0 +1,140 @@
+/* /split — the carousel splitter. Tokens, the six-size type scale, buttons, header and footer come from style.css:
+   only roles from the scale here (--fs-big / -title / -sub / -body / -small), Jakarta everywhere, Cormorant only in the wordmark */
+
+.split-intro { padding: clamp(40px, 5vw, 72px) var(--pad) clamp(28px, 4vw, 48px); }
+.split__title {
+  font-weight: 800; text-transform: uppercase; color: var(--accent);
+  font-size: var(--fs-big); line-height: .9; letter-spacing: var(--track); word-spacing: var(--wspace);
+  margin: clamp(28px, 4vw, 56px) 0 clamp(16px, 2vw, 24px); max-width: 14em;
+}
+.split__lede { font-weight: 500; font-size: var(--fs-sub); line-height: 1.25; letter-spacing: -0.01em; max-width: 40ch; }
+
+/* the tool: controls on the left, the preview and the slides on the right; on narrow screens
+   choose → preview → controls → slides, so the example is on screen right away */
+.splitter {
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); grid-template-rows: auto 1fr auto;
+  grid-template-areas: "drop stage" "fields stage" ". result";
+  column-gap: clamp(24px, 4vw, 64px); row-gap: 22px; align-items: start;
+  padding: 0 var(--pad) clamp(56px, 7vw, 104px);
+}
+.splitter [hidden] { display: none !important; }  /* .btn sets display, which would beat the hidden attribute */
+.drop { grid-area: drop; }
+.splitter__fields { grid-area: fields; display: flex; flex-direction: column; gap: 22px; }
+.splitter__stage { grid-area: stage; min-width: 0; }
+.result { grid-area: result; min-width: 0; }
+
+.drop {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  padding: 18px; border: 2px dashed var(--accent); transition: background-color .2s ease;
+}
+.drop.is-over, .splitter.is-over .drop { background: rgba(103, 32, 30, .08); }
+.drop .btn { cursor: pointer; }
+.drop input:focus-visible + .btn { outline: 3px solid var(--ink); outline-offset: 3px; }
+.drop__hint, .stage__hint, .stage__note, .result__note { font-size: var(--fs-body); line-height: 1.4; color: #333; }
+
+.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.field legend, .field > .label { display: block; padding: 0; margin-bottom: 10px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg--n { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }  /* 2–10: two even rows instead of a lone 10 */
+.seg label { position: relative; display: block; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  min-width: 44px; min-height: 44px; padding: 6px 10px;
+  border: 2px solid var(--accent); color: var(--accent);
+  font-weight: 800; font-size: var(--fs-small); line-height: 1.2; letter-spacing: .04em; text-transform: uppercase;
+  transition: background-color .2s ease, color .2s ease;
+}
+.seg em { font-style: normal; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.seg input:checked + span { background: var(--accent); color: var(--ivory); }
+.seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
+.seg label:hover span { background: rgba(103, 32, 30, .1); }
+.seg label:hover input:checked + span { background: var(--accent); }
+.field__range { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); }
+
+.stage__tag { margin-bottom: 10px; }
+.stage { position: relative; }
+.stage canvas {
+  display: block; width: 100%; height: auto; background: #E6D9C8; box-shadow: var(--shadow);
+  cursor: grab; touch-action: none;
+}
+.stage canvas.is-drag { cursor: grabbing; }
+.stage__nums { position: absolute; inset: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); pointer-events: none; }
+.stage__nums li {
+  padding: 8px 10px; color: var(--ivory); text-shadow: 0 1px 6px rgba(0, 0, 0, .6);
+  font-weight: 800; font-size: var(--fs-small); letter-spacing: .04em;
+}
+.stage__hint { margin-top: 12px; }
+.stage__note { margin-top: 12px; padding: 10px 12px; border-left: 4px solid var(--accent); background: rgba(103, 32, 30, .08); color: var(--ink); }
+
+/* --cols (split.js) = 4 for up to four slides, 5 above: three slides fill most of the row, ten make two rows */
+.slides { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: 18px 14px; margin: 16px 0 20px; }
+.slides img { width: 100%; height: auto; box-shadow: var(--shadow); }
+.slides__dl {
+  display: inline-flex; align-items: center; min-height: 32px; margin-top: 6px;
+  font-weight: 800; font-size: var(--fs-small); letter-spacing: .03em; text-transform: uppercase;
+  color: var(--accent); text-decoration: underline; text-underline-offset: 3px;
+}
+.result__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.btn--line { background: transparent; border-color: var(--accent); color: var(--accent); cursor: pointer; }
+.btn--line:hover { background: var(--accent); color: var(--ivory); }
+.btn:disabled { opacity: .45; cursor: progress; }
+.btn:disabled:hover { background: transparent; color: var(--accent); }
+
+/* how / sizes / questions: the ivory editorial sections of the home page */
+.split-how, .split-sizes, .split-faq { padding: 0 var(--pad) clamp(56px, 7vw, 104px); }
+.howto { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 40px; }
+.howto li { position: relative; padding: 18px 0 8px; }
+.howto li + li::before { content: ""; position: absolute; top: 0; bottom: 0; left: -20px; border-left: 1px solid var(--accent); }
+.howto h3 {
+  font-weight: 800; text-transform: uppercase; color: var(--accent);
+  font-size: var(--fs-big); line-height: .82; letter-spacing: var(--track); margin-bottom: 18px;
+}
+.howto p { line-height: 1.45; color: #222; max-width: 34ch; }
+
+.sizes li {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 12px; align-items: baseline;
+  padding: 13px 0 12px; border-bottom: 1px solid rgba(17, 17, 17, .3);
+}
+.sizes h3 { font-weight: 700; font-size: var(--fs-sub); line-height: 1.1; letter-spacing: -0.01em; }
+.sizes p { line-height: 1.4; color: #333; }
+.sizes__note { margin-top: 18px; max-width: 70ch; line-height: 1.45; color: #222; }
+
+.split-faq details { border-bottom: 1px solid rgba(17, 17, 17, .3); }
+.split-faq summary {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 14px 0 12px; cursor: pointer; list-style: none;
+  font-weight: 700; font-size: var(--fs-sub); line-height: 1.15; letter-spacing: -0.01em;
+}
+.split-faq summary::-webkit-details-marker { display: none; }
+.split-faq summary::after { content: "+"; flex: none; color: var(--accent); font-weight: 800; }
+.split-faq details[open] summary::after { content: "\2212"; }
+.split-faq details p { padding: 0 0 16px; max-width: 70ch; line-height: 1.45; color: #333; }
+
+/* the app: the ink of the Seamless section */
+.split-app {
+  background: var(--ink); color: var(--ivory);
+  display: flex; flex-direction: column; align-items: flex-start; gap: 18px;
+  padding: clamp(56px, 7vw, 104px) var(--pad);
+}
+.split-app .label { color: var(--beige); }
+.split-app :focus-visible { outline-color: var(--ivory); }
+.split-app__title {
+  font-weight: 800; text-transform: uppercase;
+  font-size: var(--fs-title); line-height: .92; letter-spacing: var(--track); word-spacing: var(--wspace); max-width: 16em;
+}
+.split-app__sub { font-weight: 500; font-size: var(--fs-sub); line-height: 1.25; max-width: 40ch; color: rgba(244, 234, 221, .88); }
+.split-app__seam { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; width: 100%; max-width: 1048px; margin: 12px 0; }
+.split-app__seam img { width: 100%; aspect-ratio: 720 / 902; object-fit: cover; }
+
+@media (max-width: 1023px) {
+  .splitter { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "drop" "stage" "fields" "result"; }
+}
+@media (max-width: 699px) {
+  .howto { grid-template-columns: minmax(0, 1fr); }
+  .howto li + li::before { content: none; }
+  .howto li + li { border-top: 1px solid var(--accent); }
+  .howto h3 { margin-bottom: 10px; }
+  .sizes li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .slides { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
