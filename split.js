@@ -7,7 +7,7 @@
   var tool = document.getElementById('splitter');
   if (!tool || !document.createElement('canvas').getContext) return;
 
-  var RATIOS = { '4x5': [1080, 1350], '3x4': [1080, 1440], '1x1': [1080, 1080] };
+  var RATIOS = { '4x5': [1080, 1350], '3x4': [1080, 1440], '1x1': [1080, 1080], '191x1': [1080, 566] };
   var SOFT = 1.5;           // warn when a slide is enlarged more than this
   var QUALITY = 0.92;
 
@@ -21,6 +21,7 @@
   var warn = document.getElementById('split-warn');
   var err = document.getElementById('split-error');
   var status = document.getElementById('split-status');
+  var sizeNote = document.getElementById('split-size');
   var list = document.getElementById('split-slides');
   var saveBtn = document.getElementById('split-save');
   var zipBtn = document.getElementById('split-zip');
@@ -110,6 +111,7 @@
     if (!s.img) return;
     var my = ++gen, g = geom(), sw = g.w / s.n, r = g.r;
     status.textContent = s.n + ' slides · ' + r[0] + ' × ' + r[1];
+    sizeNote.textContent = 'Each slide: ' + r[0] + ' × ' + r[1] + ' px';
     if (!s.demo && r[0] / sw > SOFT) {
       warn.textContent = 'Each slide gets ' + Math.round(sw) + ' px of your photo’s width and is saved at ' + r[0] +
         ' px, so it may look soft. Fewer slides, less zoom or a larger photo will be sharper.';

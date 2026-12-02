@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>document.documentElement.classList.add('js');</script>
 <title>Free Instagram Carousel Splitter — Seamless Slides | Colette</title>
-<meta name="description" content="Split one wide photo into seamless Instagram carousel slides: 2 to 10 slides, 4:5, 3:4 or square, full 1080 px. Free, no watermark, and nothing is uploaded — it runs in your browser.">
+<meta name="description" content="Split one wide photo into seamless Instagram carousel slides: 2 to 9 slides, 4:5, 3:4, square or 1.91:1, full 1080 px. Free, no watermark, and nothing is uploaded — it runs in your browser.">
 <meta name="theme-color" content="#F4EADD">
 <meta name="apple-itunes-app" content="app-id=6763777428, affiliate-data=pt=128536756&amp;ct=split-banner">
 <link rel="canonical" href="https://colette-app.com/split">
@@ -29,7 +29,7 @@
   "@type": "WebApplication",
   "name": "Instagram Carousel Splitter",
   "url": "https://colette-app.com/split",
-  "description": "Split one wide photo into seamless Instagram carousel slides: 2 to 10 slides, 4:5, 3:4 or square, 1080 px wide. Runs in the browser; the photo is not uploaded.",
+  "description": "Split one wide photo into seamless Instagram carousel slides: 2 to 9 slides, 4:5, 3:4, square or 1.91:1, 1080 px wide. Runs in the browser; the photo is not uploaded.",
   "applicationCategory": "MultimediaApplication",
   "operatingSystem": "Any",
   "browserRequirements": "Requires JavaScript",
@@ -90,16 +90,17 @@
           <label><input type="radio" name="n" value="7"><span>7</span></label>
           <label><input type="radio" name="n" value="8"><span>8</span></label>
           <label><input type="radio" name="n" value="9"><span>9</span></label>
-          <label><input type="radio" name="n" value="10"><span>10</span></label>
         </div>
       </fieldset>
       <fieldset class="field">
         <legend class="label">Format</legend>
         <div class="seg seg--fmt">
-          <label><input type="radio" name="ratio" value="4x5" checked><span>4:5<em>1080 × 1350</em></span></label>
-          <label><input type="radio" name="ratio" value="3x4"><span>3:4<em>1080 × 1440</em></span></label>
-          <label><input type="radio" name="ratio" value="1x1"><span>1:1<em>1080 × 1080</em></span></label>
+          <label><input type="radio" name="ratio" value="4x5" checked><span>4:5</span></label>
+          <label><input type="radio" name="ratio" value="3x4"><span>3:4</span></label>
+          <label><input type="radio" name="ratio" value="1x1"><span>1:1</span></label>
+          <label><input type="radio" name="ratio" value="191x1"><span>1.91:1</span></label>
         </div>
+        <p class="field__note" id="split-size">Each slide: 1080 × 1350 px</p>
       </fieldset>
       <div class="field">
         <label class="label" for="split-zoom">Zoom</label>
@@ -146,7 +147,8 @@
     <ul class="sizes">
       <li><h3>4:5 · 1080 × 1350</h3><p>Portrait. Takes the most room in the feed and is the usual choice for a seamless carousel.</p></li>
       <li><h3>3:4 · 1080 × 1440</h3><p>Taller still, and the same shape as the tiles on your profile grid, so the first slide isn’t cropped there.</p></li>
-      <li><h3>1:1 · 1080 × 1080</h3><p>Square. The classic format; the panorama gets the least height.</p></li>
+      <li><h3>1:1 · 1080 × 1080</h3><p>Square. The classic format.</p></li>
+      <li><h3>1.91:1 · 1080 × 566</h3><p>Landscape, the lowest frame Instagram accepts. The panorama becomes a long, narrow strip.</p></li>
     </ul>
     <p class="sizes__note">Instagram shows photos at 1080 px wide, so every slide here is saved at exactly 1080 px. Three 4:5 slides side by side make a picture 2.4 times wider than it is tall; the splitter crops your photo to that shape, and you choose which part stays.</p>
   </section>
@@ -167,7 +169,7 @@
     </details>
     <details>
       <summary>How many slides can a carousel have?</summary>
-      <p>Instagram takes up to 20 photos in one post. A seamless panorama reads best across two to five; the splitter goes up to ten.</p>
+      <p>Instagram takes up to 20 photos in one post. A seamless panorama reads best across two to five; the splitter goes up to nine.</p>
     </details>
     <details>
       <summary>Can text or stickers cross from one slide to the next?</summary>

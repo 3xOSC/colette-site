@@ -34,22 +34,23 @@
 
 .field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .field legend, .field > .label { display: block; padding: 0; margin-bottom: 10px; }
-.seg { display: flex; flex-wrap: wrap; gap: 6px; }
-.seg--n { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }  /* 2–10: two even rows instead of a lone 10 */
-.seg label { position: relative; display: block; }
+/* both groups on one grid of four equal columns across the whole panel (owner, 02.12): slides 2–9 = two rows of four,
+   formats = one row of four, so every tile edge lines up */
+.seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.seg label { position: relative; display: block; min-width: 0; }
 .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .seg span {
   display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-width: 44px; min-height: 44px; padding: 6px 10px;
+  height: 100%; min-height: 44px; padding: 6px 4px;
   border: 2px solid var(--accent); color: var(--accent);
   font-weight: 800; font-size: var(--fs-small); line-height: 1.2; letter-spacing: .04em; text-transform: uppercase;
   transition: background-color .2s ease, color .2s ease;
 }
-.seg em { font-style: normal; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .seg input:checked + span { background: var(--accent); color: var(--ivory); }
 .seg input:focus-visible + span { outline: 3px solid var(--ink); outline-offset: 2px; }
 .seg label:hover span { background: rgba(103, 32, 30, .1); }
 .seg label:hover input:checked + span { background: var(--accent); }
+.field__note { margin-top: 8px; font-size: var(--fs-body); line-height: 1.4; color: #333; }  /* the pixel size of the chosen format: "1080 × 1440" does not fit a quarter tile at 320 or at 1024–1200 */
 .field__range { display: block; width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); }
 
 .stage__tag { margin-bottom: 10px; }
