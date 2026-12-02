@@ -29,11 +29,16 @@ Plain HTML, CSS and a little vanilla JavaScript. No framework, no build step, no
 - The mobile menu is a modal dialog: the page behind it is `inert`, focus stays inside, and Esc closes it. Without JavaScript the menu button is replaced by a link to the contents.
 - Respects `prefers-reduced-motion`.
 - Includes Open Graph and Twitter card tags and the Safari Smart App Banner (`apple-itunes-app`).
+- Every App Store link carries an App Analytics campaign (`pt=128536756&ct=site-…`), so installs from the site show up in App Store Connect → App Analytics → Sources → Campaigns. New link → new `ct`.
+- Cloudflare Web Analytics beacon (cookieless) at the end of `<body>`.
 
 ```
-index.html        page markup
+index.html        page markup (+ JSON-LD: Organization, WebSite, MobileApplication)
 style.css         styles
 script.js         menu, headline fitting, small interactions
+robots.txt        allows everything, points to the sitemap
+sitemap.xml       every public URL on colette-app.com, including the colette-legal pages
+favicon.ico       48 px, from the app icon (Google wants a multiple of 48)
 assets/
   app/            app icon, App Store screenshots, seamless-carousel slides
   feed/ photos/   example carousels and photos made with Colette templates
